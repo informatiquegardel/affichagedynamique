@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang='fr'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Affichage Dynamique</title>
+<link href='https://fonts.googleapis.com/css2?family=Alexandria&display=swap' rel='stylesheet'>
+<style>
+    body {
+        font-family: 'Alexandria', sans-serif;
+        background-color: #1F6633;
+        color: #ffffff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+    }
+    .logo {
+        margin-top: 20px;
+    }
+    .message {
+        font-size: 2em;
+        margin-top: 50px;
+        padding: 20px;
+    }
+</style>
+</head>
+<body>
+    <div class='logo'>
+        <img src='Gardel_Logo_Blanc.png' alt='Logo' style='max-height:120px;'>
+    </div>
+    <div class='message' id='message'></div>
+<script>
+    var messages = ['Ne partagez jamais votre mot de passe, même avec un collègue.', 'Activez la double authentification pour sécuriser vos accès.', 'Méfiez-vous des e-mails suspects : ne cliquez pas sur les liens douteux.', 'Verrouillez votre session avant de quitter votre poste.', 'Sauvegardez vos fichiers importants régulièrement.', 'Triez vos déchets : chaque geste compte pour l’environnement.', 'Portez vos EPI (Équipements de Protection Individuelle) en zone de production.', 'Signalez toute anomalie ou risque immédiatement à votre responsable.', 'L’hygiène des mains réduit les risques : lavez-les régulièrement.', 'Éteignez les lumières et appareils inutilisés pour économiser l’énergie.', 'Faites une pause toutes les 2 heures pour préserver votre santé.', 'Adoptez une bonne posture : ajustez votre siège et écran.', 'Hydratez-vous régulièrement, surtout en période chaude.', 'Ne soulevez pas de charges lourdes seul : demandez de l’aide.', 'Respectez les consignes de sécurité dans les zones à risque.', 'Le succès est la somme de petits efforts répétés chaque jour.', 'L’innovation distingue le leader du suiveur. – Steve Jobs', 'Seul on va plus vite, ensemble on va plus loin.', 'La qualité n’est jamais un accident, c’est toujours le résultat d’un effort intelligent.', 'Votre santé est votre richesse la plus précieuse.'];
+    var index = 0;
+    function showMessage() {
+        document.getElementById('message').innerText = messages[index];
+        index = (index + 1) % messages.length;
+    }
+    showMessage();
+    setInterval(showMessage, 10000);
+</script>
+</body>
+</html>
